@@ -32,7 +32,7 @@
                 foreach ($PkgVersion in $PkgVersions) {
                     if ($PkgVersion.IsInstalled) {
                         Write-Debug "$('- ' * $DebugIndent)[ Got: $($Dependency.name) version $($PkgVersion.Version), Expected: $($Dependency.Version) ]"
-                        if ((Test-VersionPattern -LenovoString $Dependency.Version -SystemString $InstalledVersion) -eq 0) {
+                        if ((Test-VersionPattern -LenovoString $Dependency.Version -SystemString $PkgVersion.Version) -eq 0) {
                             return 0
                         }
                     } else {
