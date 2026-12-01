@@ -346,7 +346,8 @@
         # Because we know there is a newer duplicate in the list, we do not have to keep comparing
         # other packages against these so we skip them in future loop iterations for performance.
         $SkipList = [System.Collections.Generic.List[Int32]]::new()
-        :NEXTPACKAGE for ($i = 0; $i -lt $PackageList.Count -and $i -notin $SkipList; $i++) {
+        :NEXTPACKAGE for ($i = 0; $i -lt $PackageList.Count; $i++) {
+            if ($i -in $SkipList) { continue }
             if ($All) {
                 # If -All is specified we simply return every package
                 $PackageList[$i]
@@ -357,7 +358,8 @@
                     # is installed, all the older packages, whether installed or not, still have to be compared against it
                     # in order to "lose" and be skipped over. Otherwise the next-newest package thinks it's the latest and
                     # if that is detected as not-installed it would be returned which would be wrong.
-                    for ($j = $i + 1; $j -lt $PackageList.Count -and $j -notin $SkipList; $j++) {
+                    for ($j = $i + 1; $j -lt $PackageList.Count; $j++) {
+                        if ($j -in $SkipList) { continue }
                         if ($PackageList[$j].IsApplicable) {
                             if ($PackageList[$i].Name -eq $PackageList[$j].Name) {
                                 Write-Debug "Multiple applicable packages with name $($PackageList[$i].Name): $($PackageList[$i].ID) and $($PackageList[$j].ID)"
